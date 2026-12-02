@@ -1,4 +1,4 @@
-##CALCULATOR
+## CALCULATOR
 
 A Python 3 calculator used from the Terminal, built step by step in SCCM4910.
 
