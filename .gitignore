@@ -6,3 +6,4 @@ Calc_token.txt
 .venv/
 .pytest_cache/
 calc_workflow_token.txt
+VirtualEnvironmentActivationCommand.txt
