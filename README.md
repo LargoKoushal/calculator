@@ -11,3 +11,14 @@ Add, subtract, multiply and divide two numbers; display the result.
 Run: python3 calculator.py
 Enter the first number, operator (+ - * /), then second number.
 The program prints Result: followed by the answer.
+
+## Supplied files for the coursework
+
+batch_calculator.py
+batch_runer.py
+data/
+EVIDENCE.md
+SUBMISSION.template.txt
+
+## AI Usage Acknowledgements
+
