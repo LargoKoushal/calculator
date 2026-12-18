@@ -117,14 +117,52 @@ This was fixed by replacing the contents of process_calculation() with code that
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script:
 
-The hook may use the same failure case as section 2 or another case. A blocked
-commit attempt has no new commit hash; identify its base commit and changes.
+Path: check.sh
+Local and CI invocation: ./check.sh
+
+- Prerequisites and hook installation:
+
+python 3.12.3
+pytest 9.1.1
+
+cp hooks/pre-commit .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
+chmod +x check.sh
+
+- Blocked commit attempt:
+
+short transcript:
+FAILED test_batch_calculator.py::test_process_calculation - assert 3.0 == 5
+
+base commit:
+32d6af3757f72c6862b29365ed4845dda481c059
+
+working tree state:
+On branch coursework
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   test_batch_calculator.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.Rhistory
+	SUBMISSION.template.txt
+	watch_deployment.py
+
+- Permitted commit after the fix:
+
+short transcript:
+QUALITY GATE PASSED
+
+resulting hash:
+ff01dc12c7bded6c43e08ef2d34cbb0949168b70
+
+- Hook limitations and independent CI checks:
+
+Hooks are not automatically copied over when someone clones a repository, and they can be disabled or bypassed anyway.
 
 ## 4. Native and container batch runs
 
