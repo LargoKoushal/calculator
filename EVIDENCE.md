@@ -186,10 +186,22 @@ Podman 4.9.3
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run:
+Source commit:
+eae40aae419800a7fa7a5174e76e586299a9fc6d
+CI run:
+https://github.com/LargoKoushal/calculator/actions/runs/50292870375
+Saved CI summary:
+evidence/container-check-CI.pdf
+
+- Test gate, image build and smoke-test outcomes:
+The CI workflow runs ./check.sh which executes the pytest test suite. Once all the tests have passed successfully, it runs "docker build -t calculator:ci ." to build a container image using the freshly checked out repository. After building an image with explicit tag "calculator:ci", the next step was the container smoke test which creates a container from calculator:ci and runs batch_runner.py using smoke-test/input.csv to generate smoke-results.csv. This .csv file is then compared with smoke-test/expected.csv and the smoke test passes once the comparison passes with no differences.
+
+- Smoke fixture and expected-output check:
+smoke-test has two files, input.csv and smoke-expected.csv. input.csv contains three tests, and with one result being a division by zero error. The container processes input.csv then generates smoke-results.csv. The results in this file are then compared with smoke-test/expected.csv using "diff -u --strip-trailing-cr smoke-test/expected.csv smoke-results.csv".
+
+- Failure handling: 
+The workflow follows each step sequentially, so if ./check.sh fails, the workflow is terminated immediately and the commit/push gets failed before the container image gets built. If the image build failed, the smoke test can't proceed. If smoke-results.csv doesn't match smoke-test/expected.csv, the smoke test returns a non zero exit code which causes CI to report a failure.
 
 ## 6. Reproduction notes
 
