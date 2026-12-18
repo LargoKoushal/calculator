@@ -1,0 +1,12 @@
+.git/
+.venv/
+__pycache__/
+.pytest_cache/
+evidence/
+*.pyc
+.env
+.Rhistory
+Calc_token.txt
+calc_workflow_token.txt
+results.csv
+mixed-results.csv

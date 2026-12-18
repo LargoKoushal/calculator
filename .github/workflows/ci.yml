@@ -2,7 +2,6 @@ name: Calculator CI
 
 on:
   push:
-    branches: [main]
   pull_request:
 
 permissions:
@@ -21,4 +20,13 @@ jobs:
       - name: Install the test tools
         run: python -m pip install -r requirements-dev.txt
       - name: Run the tests
-        run: python -m pytest -v
+        run: ./check.sh
+      - name: Build Container Image
+        run: docker build -t calculator:ci .
+      - name: Execute Container Smoke Test
+        run: |
+          docker create --name smoke-container calculator:ci python3 batch_runner.py smoke-test/input.csv smoke-results.csv
+          docker start --attach smoke-container
+          docker cp smoke-container:/app/smoke-results.csv smoke-results.csv
+          diff -u --strip-trailing-cr smoke-test/expected.csv smoke-results.csv
+          docker rm smoke-container

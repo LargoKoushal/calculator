@@ -1,0 +1,70 @@
+base commit:
+
+32d6af3757f72c6862b29365ed4845dda481c059
+
+working tree status:
+
+On branch coursework
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   test_batch_calculator.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.Rhistory
+	SUBMISSION.template.txt
+	watch_deployment.py
+
+changes made to cause a deliberate fail:
+
+def test_process_calculation():
+    status, result, errorCode = process_calculation("add", "1", "2")
+    assert status == "OK"
+    assert result == 5
+    assert errorCode == ""
+
+result in the terminal:
+
+Executing pre-commit quality gate...
+=== Calculator quality gate ===
+============================================================================================================= test session starts =============================================================================================================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/konakant/h-drive/SCCM4910/calculator
+collected 20 items                                                                                                                                                                                                                            
+
+test_batch_calculator.py::test_process_calculation FAILED                                                                                                                                                                               [  5%]
+test_batch_calculator.py::test_add_negative PASSED                                                                                                                                                                                      [ 10%]
+test_batch_calculator.py::test_subtract_decimal PASSED                                                                                                                                                                                  [ 15%]
+test_batch_calculator.py::test_multiply_lead_whitespace PASSED                                                                                                                                                                          [ 20%]
+test_batch_calculator.py::test_divide_trail_whitespace PASSED                                                                                                                                                                           [ 25%]
+test_batch_calculator.py::test_UNKNOWN_OPERATION PASSED                                                                                                                                                                                 [ 30%]
+test_batch_calculator.py::test_INVALID_NUMBER PASSED                                                                                                                                                                                    [ 35%]
+test_batch_calculator.py::test_DIVISION_BY_ZERO PASSED                                                                                                                                                                                  [ 40%]
+test_batch_calculator.py::test_error_code_priority_one PASSED                                                                                                                                                                           [ 45%]
+test_batch_calculator.py::test_error_code_priority_two PASSED                                                                                                                                                                           [ 50%]
+test_batch_calculator.py::test_error_code_priority_three PASSED                                                                                                                                                                         [ 55%]
+test_batch_calculator.py::test_whitespace_only_one PASSED                                                                                                                                                                               [ 60%]
+test_batch_calculator.py::test_whitespace_only_two PASSED                                                                                                                                                                               [ 65%]
+test_batch_calculator.py::test_empty_inputs_one PASSED                                                                                                                                                                                  [ 70%]
+test_batch_calculator.py::test_empty_inputs_two PASSED                                                                                                                                                                                  [ 75%]
+test_calc.py::test_add PASSED                                                                                                                                                                                                           [ 80%]
+test_calc.py::test_div PASSED                                                                                                                                                                                                           [ 85%]
+test_calc.py::test_sub PASSED                                                                                                                                                                                                           [ 90%]
+test_calc.py::test_mul PASSED                                                                                                                                                                                                           [ 95%]
+test_calc.py::test_circle_area PASSED                                                                                                                                                                                                   [100%]
+
+================================================================================================================== FAILURES ===================================================================================================================
+__________________________________________________________________________________________________________ test_process_calculation ___________________________________________________________________________________________________________
+
+    def test_process_calculation():
+        status, result, errorCode = process_calculation("add", "1", "2")
+        assert status == "OK"
+>       assert result == 5
+E       assert 3.0 == 5
+
+test_batch_calculator.py:6: AssertionError
+=========================================================================================================== short test summary info ===========================================================================================================
+FAILED test_batch_calculator.py::test_process_calculation - assert 3.0 == 5
+======================================================================================================== 1 failed, 19 passed in 0.16s =========================================================================================================
