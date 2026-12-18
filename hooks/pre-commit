@@ -1,0 +1,4 @@
+#!/bin/bash
+set -e
+echo "Executing pre-commit quality gate..."
+./check.sh

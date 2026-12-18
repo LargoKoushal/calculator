@@ -18,23 +18,23 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Starting commit: 
 
-20a0e6af4ef136a1cef210cb9e6ce788462b38c9
+  20a0e6af4ef136a1cef210cb9e6ce788462b38c9
 
 - Reused lab files, tests and examples:
 
-calculator.py
-test_calc.py
-README.md
-requirements.md
-requirements-dev.txt
-check.sh
-Dockerfile
-.github/workflows/
-.gitignore
+  calculator.py
+  test_calc.py
+  README.md
+  requirements.md
+  requirements-dev.txt
+  check.sh
+  Dockerfile
+  .github/workflows/
+  .gitignore
 
 - Feature branch and PR: [name, URL and saved PR file in evidence/]
 
-coursework
+  coursework
 
 - Self-review: [what you checked in the diff and the outcome]
 
@@ -43,13 +43,77 @@ coursework
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
+- Requirement and retained test:
+
+R1, test_process_calculation() in test_batch_calculator.py
+
+- Expected result and actual failure:
+
+  The asserted result was ("OK", 3, "") but the function raised a NotImplementedError
+
+- Before/fix commits:
+  
+  Before the fix (CI failure on commit push): 97c7f10
+  Names of evidence files stored in evidence/: 
+  
+  local-before.txt
+  CI_failure_before_fix.png
+  CI_workflow_results_before_fix.png
+  
+  After the fix (CI success): dea0604
+  Names of evidence files stored in evidence/: 
+  
+  CI_success_after.png
+  local-after.txt
+
+- Failing/passing local runs: 
+
+Before fix:
+Command: python3 -m pytest -v > evidence/local-before.txt 2>&1
+Outcome: 1 failed, 5 passed in 0.13s
+
+After fix:
+Command: python3 -m pytest -v > evidence/local-after.txt 2>&1
+Outcome: 6 passed in 0.10s
+
 - Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
+
+Before fix:
+
+Commit: 97c7f1088075eca22d53e20ed1ab100990a03437
+CI run: https://github.com/LargoKoushal/calculator/actions/runs/50107245038
+Result: Failed
+Evidence: 
+evidence/CI_failure_before_fix.png
+evidence/CI_workflow_results_before_fix.png
+
+After fix:
+
+Commit: dea06049739a77f47ec3ac9e63458aa04997a18a
+CI run: https://github.com/LargoKoushal/calculator/actions/runs/50127651693
+Result: Passed
+Evidence:
+evidence/CI_success_after.png
+
 - CI diagnosis: [event, runner, job, failed step and useful log message]
+
+Before fix:
+Event: Pushing commit 97c7f10 to coursework branch
+Runner: ubuntu-latest
+job: tests
+Failed step: Run the tests
+Log message: "FAILED test_batch_calculator.py::test_process_calculation - NotImplementedError: Complete process_calculation for the coursework"
+
+After fix:
+Event: Pushing commit dea0604 to coursework branch
+Runner: ubuntu-latest
+job: tests
+Outcome: All steps passed successfully (Run the tests exited with code 0)
+
 - Cause and implementation fix: [explain what changed and why]
+
+The failure occurred because process_calculation wasn't written yet, having a placeholder that raised NotImplementedError instead of outputting the expected tuple.
+This was fixed by replacing the contents of process_calculation() with code that handled the inputs and any errors in the order of their priority.
 
 ## 3. Repeatable checks and local hook
 
@@ -68,7 +132,10 @@ commit attempt has no new commit hash; identify its base commit and changes.
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
 - Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Python version and Docker environment:
+
+Python 3.12.3
+pytest 9.1.1
 
 ## 5. Container checks in CI during development
 
