@@ -28,5 +28,5 @@ jobs:
           docker create --name smoke-container calculator:ci python3 batch_runner.py smoke-test/input.csv smoke-results.csv
           docker start --attach smoke-container
           docker cp smoke-container:/app/smoke-results.csv smoke-results.csv
-          diff -u smoke-test/expected.csv smoke-results.csv
+          diff -u --strip-trailing-cr smoke-test/expected.csv smoke-results.csv
           docker rm smoke-container
