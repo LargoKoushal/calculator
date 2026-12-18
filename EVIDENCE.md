@@ -95,7 +95,7 @@ Result: Passed
 Evidence:
 evidence/CI_success_after.png
 
-- CI diagnosis: [event, runner, job, failed step and useful log message]
+- CI diagnosis:
 
 Before fix:
 Event: Pushing commit 97c7f10 to coursework branch
@@ -110,7 +110,7 @@ Runner: ubuntu-latest
 job: tests
 Outcome: All steps passed successfully (Run the tests exited with code 0)
 
-- Cause and implementation fix: [explain what changed and why]
+- Cause and implementation fix:
 
 The failure occurred because process_calculation wasn't written yet, having a placeholder that raised NotImplementedError instead of outputting the expected tuple.
 This was fixed by replacing the contents of process_calculation() with code that handled the inputs and any errors in the order of their priority.
@@ -128,7 +128,13 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
+- Native normal/mixed runs:
+
+python3 batch_runner.py data/normal.csv results.csv
+cp results.csv evidence/results.csv
+python3 batch_runner.py data/mixed.csv mixed-results.csv > evidence/summary.txt 2> evidence/errors.txt
+cp mixed-results.csv evidence/mixed-results.csv
+
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
 - Mixed-run interpretation: [summary, one error and later successful records]
@@ -136,6 +142,7 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 Python 3.12.3
 pytest 9.1.1
+Podman 4.9.3
 
 ## 5. Container checks in CI during development
 

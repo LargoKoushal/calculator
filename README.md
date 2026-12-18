@@ -15,7 +15,7 @@ The program prints Result: followed by the answer.
 ## Supplied files for the coursework
 
 batch_calculator.py
-batch_runer.py
+batch_runner.py
 data/
 EVIDENCE.md
 SUBMISSION.template.txt
