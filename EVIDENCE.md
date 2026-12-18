@@ -32,8 +32,9 @@ Dockerfile
 
 - Feature branch and PR: [name, URL and saved PR file in evidence/]
 coursework
+https://github.com/LargoKoushal/calculator/pull/9
 
-- Self-review: [what you checked in the diff and the outcome]
+- Self-review: Reviewed batch-processing, tests, Dockerfile, CI workflow 
 
 ## 2. Test failure, diagnosis and fix
 
@@ -205,9 +206,13 @@ The workflow follows each step sequentially, so if ./check.sh fails, the workflo
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
+- Checkout tested during development:
+
+
 - Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+
+- Outcome and any limitations:
+Successfully ran the test suite and native batch-processing commands. Built and ran the container locally using Podman, and verified its output against the expected results. The CI workflow also successfully built the image and passed the container smoke test.
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
